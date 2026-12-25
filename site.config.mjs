@@ -2,8 +2,7 @@
 // hardcode a name, a URL, or a path.
 
 export const site = {
-  title: 'Tonon Journey',
-  tagline: 'Notes from the journey — mostly detours.',
+  title: 'Tonon Journal',
   description:
     'Lucas Tonon builds tools for coding agents and writes down what ' +
     'happened. Skills, experiments, and the occasional evening lost to a ' +
@@ -11,11 +10,11 @@ export const site = {
 
   author: {
     name: 'Lucas Tonon',
-    // Edit here, not in the templates.
+    // The paragraph at the top of the home page. HTML is allowed.
     bio:
-      'AI engineer working on machine learning, data science, software ' +
-      'engineering and research — currently a researcher in LLMs at Vetto.ai. ' +
-      'Enjoys math and pizza.',
+      'I build tools for coding agents and write down how they work. ' +
+      "I'm an AI engineer, currently a researcher in LLMs at " +
+      '<a href="https://vetto.ai">Vetto.ai</a>. I enjoy math and pizza.',
     email: 'tonon@vetto.ai',
     github: 'lucastononro',
     linkedin: 'lucastononro',
@@ -29,17 +28,16 @@ export const site = {
   base: '',
 
   lang: 'en',
-  launchYear: 2026,
 
   /**
    * Categories are tags. Every post carries exactly one. These are the only
-   * ones — the filter bar shows all of them in this order, including empty
-   * ones, so a category can exist before it has anything in it.
+   * ones — the filter shows all of them in this order, including empty ones,
+   * so a category can exist before it has anything in it.
    */
   categories: ['skill', 'agents', 'talks', 'research'],
 
-  /** Which category the nav link points at. */
-  navCategory: 'skill',
+  /** What a category is called on the page, when that isn't its slug. */
+  categoryNames: { skill: 'skills' },
 
   /**
    * Comments, by way of giscus. Every thread is a GitHub Discussion in this
@@ -72,6 +70,11 @@ export function u(path = '/') {
 /** Absolute URL, for feeds, canonical tags, and social cards. */
 export function abs(path = '/') {
   return `${site.origin}${u(path)}`
+}
+
+/** The reader-facing name of a category. */
+export function categoryName(slug) {
+  return site.categoryNames[slug] || slug
 }
 
 /** Every declared category with its post count, empty ones included. */
