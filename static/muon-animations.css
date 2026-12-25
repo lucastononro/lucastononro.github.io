@@ -19,7 +19,7 @@
 .muon-film .mf-open { fill: var(--paper); stroke: var(--ink-2); stroke-width: 2; }
 .muon-film .mf-muted-dot { fill: var(--ink-3); }
 .post-body .diagram:has(.muon-film) { margin-bottom: 1rem; }
-.muon-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem 1rem; margin: 0 0 .75rem; font: .9rem/1.5 var(--sans); }
+.muon-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem 1rem; margin: 0 0 .75rem; font-size: 13px; }
 .muon-controls button { min-height: 44px; padding: .3rem 0; border: 0; border-bottom: 1px solid var(--rule); color: var(--accent); background: transparent; font: inherit; cursor: pointer; }
 .muon-controls button:first-child::before { content: '▶'; font-size: .7em; margin-right: .5rem; }
 .muon-controls[data-playing="true"] button:first-child::before { content: '■'; }
@@ -53,7 +53,6 @@
 .post-body .section-alias { display: block; scroll-margin-top: 7rem; }
 @media print { .muon-controls { display: none; } }
 
-.post-body:has(#muon-gd) > p:first-of-type::first-line { font-variant-caps: normal; letter-spacing: normal; }
 .muon-film .mf-surface-face { fill: var(--ink-3); stroke: var(--ink-3); stroke-opacity: .22; stroke-width: .5; }
 .muon-film .mf-floor { opacity: .5; }
 .muon-film .mf-floor-trail { stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 3 4; fill: none; }
@@ -61,13 +60,13 @@
 .muon-film .mf-shadow { fill: var(--ink); opacity: .15; }
 .muon-film .mf-curve { stroke: var(--ink-2); stroke-width: 2.5; fill: none; }
 .muon-surface-note { margin: 1.2rem 0 2rem; }
-.muon-surface-note summary { color: var(--accent); font: 1rem/1.5 var(--sans); cursor: pointer; }
-.muon-surface-note p { font-size: 1.05rem; }
+.muon-surface-note summary { color: var(--accent); cursor: pointer; }
 
-.muon-film { --memory-ink: #46727c; }
-:root[data-theme="dark"] .muon-film { --memory-ink: #92bdc6; }
+/* The captions name these two colours, so they don't follow the site accent. */
+.muon-film { --memory-ink: #46727c; --accent: #b4462a; --accent-soft: rgba(180, 70, 42, 0.11); }
+:root[data-theme="dark"] .muon-film { --memory-ink: #92bdc6; --accent: #f2784c; --accent-soft: rgba(242, 120, 76, 0.15); }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .muon-film { --memory-ink: #92bdc6; }
+  :root:not([data-theme="light"]) .muon-film { --memory-ink: #92bdc6; --accent: #f2784c; --accent-soft: rgba(242, 120, 76, 0.15); }
 }
 .muon-film .mf-memory-arrow { fill: none; stroke: var(--memory-ink); stroke-width: 3; }
 .muon-film .mf-equation { display: flex; justify-content: center; align-items: center; gap: 9px; height: 100%; white-space: nowrap; color: var(--ink-2); font-size: 18px; line-height: 1; }
@@ -86,7 +85,7 @@
 
 .post-body .muon-aside { margin: 1.5rem 0 2rem; padding: .75rem 0 .75rem 1.1rem; border-left: 2px solid var(--rule); }
 .post-body .muon-aside[open] { border-left-color: var(--accent); }
-.post-body .muon-aside summary { color: var(--accent); font: 1rem/1.55 var(--sans); cursor: pointer; padding: .25rem 0; }
+.post-body .muon-aside summary { color: var(--accent); cursor: pointer; padding: .25rem 0; }
 .post-body .muon-aside summary:hover { text-decoration: underline; text-underline-offset: .2em; }
 .post-body .muon-aside[open] summary { margin-bottom: 1.1rem; }
 .post-body .muon-aside > :last-child { margin-bottom: .5rem; }

@@ -1,6 +1,5 @@
 ---
 title: About
-label: Colophon
 description: Who writes this and how the site is built.
 ---
 
@@ -14,7 +13,8 @@ The bar is: *would this have saved me a day two months ago?*
 
 One feed, four categories, filter as you like. **skill** is a tool I built for
 coding agents. **agents** is a bigger project. **talks** is me on someone else's
-microphone. **research** is empty, which is honest.
+microphone. **research** is longer write-ups, starting with the Muon
+optimizer.
 
 ## The site
 
@@ -27,8 +27,8 @@ math library ship to your browser. Margin notes are CSS. Videos are
 click-to-load — nothing is requested from YouTube until you press play, which is
 how the no-cookies claim below stays true.
 
-Set in [Alegreya](https://fonts.google.com/specimen/Alegreya) and Alegreya Sans,
-with IBM Plex Mono for code.
+Set in Verdana, which is probably on your computer already, so the only fonts
+this site downloads are the ones the math needs.
 
 **Tonon** means the lights are on. **Tonoff** means they are off, at which point
 the site changes its name and I stop looking awake. Naming that switch took

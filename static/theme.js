@@ -139,7 +139,7 @@
   // -- Click-to-load video --------------------------------------------------
   //
   // Nothing is requested from youtube.com until the play button is pressed, so
-  // the "no cookies" line in the footer stays true.
+  // the "no cookies" line on the About page stays true.
 
   document.addEventListener('click', (event) => {
     const audio = event.target.closest?.('.audio-embed')

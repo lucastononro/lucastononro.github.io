@@ -1,4 +1,4 @@
-# Tonon Journey
+# Tonon Journal
 
 My blog. A hand-rolled static site — markdown in, HTML out. No framework, no
 client-side rendering, no build step beyond `node build.mjs`.
@@ -27,7 +27,7 @@ tags: [skill, claude-code, mcp]
 draft: false
 ---
 
-Body starts here. The first line of the first paragraph is set in small caps.
+Body starts here.
 ```
 
 Set `draft: true` to keep a post out of the build.
@@ -41,10 +41,11 @@ list lives in `site.config.mjs`:
 categories: ['skill', 'agents', 'talks', 'research']
 ```
 
-The feed's filter bar shows all of them in that order, **including empty ones**
-(dimmed, with a count of zero), so a category can exist before it has anything
-in it. Every category gets a page at `/tags/<tag>/` either way. The chips are
-real links, so filtering works with JavaScript off; with it on they filter the
+The filter above the post list shows all of them in that order, **including
+empty ones** (greyed out), so a category can exist before it has anything in it.
+Every category gets a page at `/tags/<tag>/` either way. `categoryNames` in the
+same file sets the name readers see, when it isn't the tag itself. The filters
+are real links, so filtering works with JavaScript off; with it on they filter the
 list in place and put the tag in the URL hash.
 
 ### What the markdown supports
@@ -60,14 +61,14 @@ list in place and put the tag in the URL hash.
 | `[caption](/video/thing.mp4)` alone in a paragraph | A self-hosted `<video>`, using `/video/thing.jpg` as its poster |
 | `@diagram(name) Caption` on its own line | Inlines `static/diagrams/name.svg` so the drawing can use `.dg-stroke` / `.dg-accent` / `.dg-text` and follow the theme |
 | `/feed.xml` | Root-relative links get the site's base path applied automatically |
-| `## Heading` | An anchor link plus a margin section number |
+| `## Heading` | A heading with a permalink that shows on hover |
 
 Three or more `##` headings in a post generate a table of contents.
 
 ## Layout
 
 ```
-site.config.mjs         title, author, base path, featured tags — the only place these live
+site.config.mjs         title, author, bio, base path, categories — the only place these live
 build.mjs               the whole build: posts + pages -> dist/
 serve.mjs               dev server, rebuilds on change
 lib/markdown.mjs        marked + KaTeX + Shiki + sidenotes
@@ -95,20 +96,27 @@ those two fields — nothing else hardcodes a URL.
 
 ## Design notes
 
-Warm paper and ink with a single terracotta accent, in light and dark. Set in
-Alegreya and Alegreya Sans — a humanist superfamily built for long-form reading
-— with IBM Plex Mono for code.
+A plain page. One column, set in Verdana because every reader already has it, so
+no font is downloaded except KaTeX's on posts with math. Links are blue and turn
+purple once visited, which on the front page shows what you have already read.
+Post titles are written `name: what it says`; the lists link the name and leave
+the rest as text.
+
+Colours live at the top of `static/styles.css` as `light-dark()` pairs. The Muon
+figures are the exception: their captions say "orange" and "blue", so
+`static/muon-animations.css` fixes those two and they don't follow the accent.
+The comment box is an iframe and has its own copy of the palette in
+`lib/giscus-theme.mjs`; change both together.
 
 The light/dark control is the **Tonon/Tonoff** switch: Tonon means the lights
-are on. It reflects the OS preference until you flick it, then remembers — and
-flipping it renames the site (Tonon → Tonoff, in the masthead, the hero and the
-footer) and swaps the portrait for the lights-off one. All of that is CSS: both
-halves are in the markup and the theme decides which is displayed.
+are on. It reflects the OS preference until you flick it, then remembers. It
+also renames the site (Tonon to Tonoff) and swaps the portrait for the
+lights-off one. All of that is CSS: both halves are in the markup as
+`.lights-on` and `.lights-off`, and the theme decides which is displayed. On the
+front page it sits under the photo, everywhere else in the top corner.
 
-Client-side JavaScript does three things and nothing else: the switch, the feed
-filter, and swapping a video facade for an iframe when you press play. The
-reading-progress bar, the margin-note layout, the staggered page load and the
-theme itself are all CSS.
+`static/theme.js` runs the switch, filters the post list, loads videos and the
+comment box when asked, and makes margin notes work from the keyboard.
 
 ## Playable projects
 
